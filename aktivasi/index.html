@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aktivasi KASIR</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F6F5;color:#1A2421}
+  main{max-width:420px;margin:0 auto;padding:32px 20px}
+  .logo{width:64px;height:64px;border-radius:18px;background:#1E3A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px}
+  h1{font-size:22px;text-align:center;margin:0 0 8px}
+  p{color:#5B6B66;line-height:1.5;text-align:center}
+  a.tombol,button{display:block;width:100%;box-sizing:border-box;text-align:center;padding:16px;border-radius:14px;border:0;font-size:17px;font-weight:700;text-decoration:none;margin-top:12px;cursor:pointer}
+  a.tombol{background:#1E3A5F;color:#fff}
+  button{background:#fff;color:#1E3A5F;border:1.5px solid #C9D3CF}
+  code{display:block;word-break:break-all;background:#fff;border:1px solid #E2E8E5;border-radius:12px;padding:12px;font-size:13px;margin-top:16px}
+  .galat{color:#B42318}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../logo.svg" alt="Logo AKSI">
+  <h1>Aktivasi aplikasi kasir</h1>
+  <p id="info">Membuka aplikasi KASIR…</p>
+  <a class="tombol" id="buka" href="#">Buka aplikasi kasir</a>
+  <button id="salin" type="button">Salin kode aktivasi</button>
+  <code id="kode"></code>
+  <p>Kalau aplikasi tidak terbuka: salin kode, buka aplikasi kasir, lalu tempel di layar aktivasi.<br>
+     Kode hanya berlaku untuk HP yang ID-nya dikirim ke penjual.</p>
+</main>
+<script>
+  // Kode ada di bagian # (tidak dikirim ke server hosting).
+  var kode = decodeURIComponent(location.hash.replace(/^#/, '')).replace(/\s/g, '');
+  var el = document.getElementById('kode'), info = document.getElementById('info');
+  if (!/^KK1\.[A-Za-z0-9_\-]+$/.test(kode)) {
+    info.textContent = 'Kode aktivasi tidak ditemukan di link. Minta link baru ke penjual.';
+    info.className = 'galat';
+    document.getElementById('buka').style.display = 'none';
+    document.getElementById('salin').style.display = 'none';
+    el.style.display = 'none';
+  } else {
+    el.textContent = kode;
+    var link = 'kasirkelontong://aktivasi?kode=' + encodeURIComponent(kode);
+    document.getElementById('buka').href = link;
+    setTimeout(function () { location.href = link; }, 300);
+    document.getElementById('salin').onclick = function () {
+      navigator.clipboard.writeText(kode).then(function () { info.textContent = 'Kode disalin. Tempel di aplikasi kasir.'; });
+    };
+  }
+</script>
+</body>
+</html>
